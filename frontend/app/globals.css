@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffcf8;
+  --foreground: #32190f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Global Warm Peach & Premium E-Commerce Design System */
+  /* 1. Base Surfaces */
+  --color-brand-ivory:        #fffcf8;
+  --color-brand-cream:        #fffcf8;
+  --color-brand-white:        #ffffff;
+  
+  /* 2. Soft Peach Backgrounds & Tints */
+  --color-brand-peach-50:     #fff7ed;
+  --color-brand-peach-100:    #ffedd5;
+  --color-brand-peach-200:    #fed7aa;
+  --color-brand-peach-300:    #fdba74;
+  --color-brand-peach-400:    #fb923c;
+  --color-brand-peach-warm:   #fec267;
+  --color-brand-seller:       #fff6e9;
+
+  /* 3. Primary Orange Brand Accents */
+  --color-brand-orange:       #e77a00;
+  --color-brand-orange-hover: #ff8a00;
+  --color-brand-orange-active:#d06c00;
+
+  /* 4. Typography & Foreground Colors */
+  --color-brand-chocolate:    #32190f;
+  --color-brand-brown:        #32190f;
+  --color-brand-muted:        #88796f;
+  --color-brand-muted-dark:   #7c6c62;
+
+  /* 5. Borders & Dividers */
+  --color-brand-border:       #f1e5d8;
+  --color-brand-border-peach: #fed7aa;
+
+  /* 6. Dark Promotional Banner */
+  --color-brand-darkcta:      #241006;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #fffcf8;
+    --foreground: #32190f;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom interactive scrollbar & utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Subtle peach focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #e77a00;
+  outline-offset: 2px;
+}
