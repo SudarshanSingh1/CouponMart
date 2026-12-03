@@ -1,4 +1,6 @@
 <div align="center">
+<img width="400" height="105" alt="couponmart-logo" src="https://github.com/user-attachments/assets/e69e83fa-1886-455e-a96f-314eb3117a68" />
+
 
 # ONLINE COUPON MARKETPLACE
 
