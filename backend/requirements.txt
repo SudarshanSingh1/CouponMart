@@ -6,3 +6,11 @@ psycopg[binary]
 pydantic
 pydantic-settings
 python-dotenv
+argon2-cffi
+joserfc
+email-validator
+httpx
+authlib>=1.3.0
+razorpay
+python-multipart
+pytest

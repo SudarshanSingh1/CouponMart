@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" fill="none">
+  <rect width="80" height="56" rx="12" fill="#FFF8EE"/>
+  <text x="40" y="34" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="28" fill="#232F3E">a</text>
+  <path d="M24 41c9 6 23 6 32 0" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 38l5 2-2 5" stroke="#FF9900" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

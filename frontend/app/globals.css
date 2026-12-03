@@ -68,3 +68,205 @@ body {
   outline: 2px solid #e77a00;
   outline-offset: 2px;
 }
+
+/* Hides content visually while keeping it accessible to screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native CSS scroll-snap carousel track */
+.cm-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.cm-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.cm-carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+/* Defer layout/paint for off-screen below-the-fold sections only */
+.cm-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cm-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Accessible mobile navigation drawer dialog */
+.cm-drawer-dialog {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.cm-drawer-dialog::backdrop {
+  background: rgba(50, 25, 15, 0.45);
+}
+
+/* Payment success celebration animations (GPU-composited, auto-finishing, reduced-motion safe) */
+@keyframes cm-popper-kick {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, 14px, 0) scale(0.76) rotate(-14deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(3px, -4px, 0) scale(1.06) rotate(4deg);
+  }
+  70% {
+    transform: translate3d(-1px, 2px, 0) scale(0.98) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cm-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cm-check-draw {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cm-celebration-glow-pulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+@keyframes cm-confetti-launch {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.35) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx) * 0.45), calc(var(--ty) * 0.55), 0) scale(1.08)
+      rotate(calc(var(--rot) * 0.4));
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1) rotate(var(--rot));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tx) * 1.12), calc(var(--ty) + 46px), 0) scale(0.8)
+      rotate(calc(var(--rot) * 1.35));
+  }
+}
+
+@keyframes cm-sparkle-twinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(0.95) rotate(24deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(45deg);
+  }
+}
+
+.cm-popper-entrance {
+  animation: cm-popper-kick 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cm-check-badge {
+  animation: cm-check-pop 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cm-check-stroke {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: cm-check-draw 520ms cubic-bezier(0.4, 0, 0.2, 1) 200ms forwards;
+}
+
+.cm-celebration-glow {
+  animation: cm-celebration-glow-pulse 2.2s ease-out forwards;
+}
+
+.cm-confetti-piece {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cm-confetti-launch var(--dur, 2400ms) cubic-bezier(0.16, 1, 0.3, 1)
+    var(--delay, 80ms) forwards;
+}
+
+.cm-sparkle-piece {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cm-sparkle-twinkle var(--dur, 1800ms) ease-out var(--delay, 120ms) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-popper-entrance,
+  .cm-check-badge,
+  .cm-check-stroke,
+  .cm-celebration-glow,
+  .cm-confetti-piece,
+  .cm-sparkle-piece {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cm-check-stroke {
+    stroke-dashoffset: 0 !important;
+  }
+}

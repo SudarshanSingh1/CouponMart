@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RegisterForm } from "@/features/auth/RegisterForm";
@@ -65,10 +66,11 @@ export default function RegisterPage() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8 flex items-center justify-between">
           <Link href="/" className="shrink-0 flex items-center group">
             <Image
-              src="/CouponMart Shopping Logo.png"
+              src="/couponmart-logo.png"
               alt="CouponMart"
-              width={1008}
-              height={264}
+              width={400}
+              height={105}
+              sizes="(max-width: 640px) 145px, 165px"
               className="w-[145px] sm:w-[165px] h-auto object-contain transition-transform group-hover:scale-[1.02]"
               priority
             />
@@ -144,7 +146,15 @@ export default function RegisterPage() {
           {/* Right Column: Registration Card */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end w-full">
             <div className="w-full max-w-[460px]">
-              <RegisterForm />
+              <Suspense
+                fallback={
+                  <div className="bg-white/95 rounded-[28px] border border-[#f1e5d8] p-8 shadow-xl text-center text-sm text-[#7c6c62]">
+                    Loading registration form...
+                  </div>
+                }
+              >
+                <RegisterForm />
+              </Suspense>
             </div>
           </div>
 
