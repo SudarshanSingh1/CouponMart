@@ -4,7 +4,7 @@
 
 # ONLINE COUPON MARKETPLACE
 
-**MADE BY SUDARSHAN AND MUKHAR**
+** Made By **SUDARSHAN AND MUKHAR** **
 
 Software Engineering and Testing (SET)  
 Galgotias University  
