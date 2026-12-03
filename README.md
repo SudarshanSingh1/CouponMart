@@ -1,3 +1,5 @@
+<div align="center">
+
 # ONLINE COUPON MARKETPLACE
 
 **MADE BY SUDARSHAN KUMAR AND MUKHAR**
@@ -6,7 +8,7 @@ Software Engineering and Testing (SET)
 Galgotias University  
 Department of Computer Science and Engineering
 
----
+</div>
 
 ## 1. Project Overview
 
