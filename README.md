@@ -2,7 +2,7 @@
 
 # ONLINE COUPON MARKETPLACE
 
-**MADE BY SUDARSHAN KUMAR AND MUKHAR**
+**MADE BY SUDARSHAN AND MUKHAR**
 
 Software Engineering and Testing (SET)  
 Galgotias University  
