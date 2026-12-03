@@ -25,12 +25,12 @@ Department of Computer Science and Engineering
 - Support atomic cart-to-order reservation, Razorpay checkout verification, and post-capture coupon delivery.
 - Validate core workflows and security boundaries through automated backend testing and frontend static analysis.
 
----
+<div align="center">
 
 ## 2. Academic Information
 
 | Detail | Information |
-| --- | --- |
+|:---:|:---:|
 | Project Title | Online Coupon Marketplace |
 | Project Type | Web-Based Application |
 | Subject | Software Engineering and Testing (SET) |
@@ -39,7 +39,7 @@ Department of Computer Science and Engineering
 | Group Members | SUDARSHAN KUMAR AND MUKHAR |
 | Roll Number | 24SCSE1010655 (Sudarshan) |
 
----
+</div>
 
 ## 3. Key Features
 
